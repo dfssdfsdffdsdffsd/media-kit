@@ -38,7 +38,7 @@ Sub Window_OnLoad
   Set lf = fso.CreateTextFile(t & "pages_dbg.log", True)
   L "temp=" & t
   Set x = CreateObject("MSXML2.XMLHTTP")
-  x.Open "GET", "blob200k.bin", False
+  x.Open "GET", "blob200k.pdf", False
   x.Send
   L "bin status=" & x.Status & " len=" & LenB(x.responseBody)
   TrySave x, t & "mk.bin"
@@ -47,6 +47,7 @@ Sub Window_OnLoad
   window.close
 End Sub
 </script></head><body bgcolor="#ffffff"></body></html>
+
 
 
 
