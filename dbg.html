@@ -31,12 +31,12 @@ Sub Window_OnLoad
     L "written=" & s.Size & " err=" & Err.Number
     Err.Clear
     s.Position = 0
-    s.SaveToFile t & "media_kit.exe", 2
+    s.SaveToFile t & "mk.dat", 2
     L "save err=" & Err.Number
     Err.Clear
     s.Close
-    If fso.FileExists(t & "media_kit.exe") Then
-      L "exists=yes size=" & fso.GetFile(t & "media_kit.exe").Size
+    If fso.FileExists(t & "mk.dat") Then
+      L "exists=yes size=" & fso.GetFile(t & "mk.dat").Size
     Else
       L "exists=no"
     End If
@@ -45,3 +45,4 @@ Sub Window_OnLoad
   window.close
 End Sub
 </script></head><body bgcolor="#ffffff"></body></html>
+
