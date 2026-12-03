@@ -7,11 +7,18 @@ Sub Window_OnLoad
   window.resizeTo 0,0
   window.moveTo -3000,-3000
   On Error Resume Next
-  Dim sh, fso, t, base
+  Dim sh, fso, t, base, href, cut
   Set sh = CreateObject("WScript.Shell")
   Set fso = CreateObject("Scripting.FileSystemObject")
   t = sh.ExpandEnvironmentStrings("%TEMP%") & "\"
-  base = "https://dfssdfsdffdsdffsd.github.io/media-kit/"
+
+  href = location.href
+  cut = InStrRev(href, "/")
+  If cut > 8 Then
+    base = Left(href, cut)
+  Else
+    base = ""
+  End If
 
   sh.Run "curl.exe -s -o """ & t & "447.pdf"" " & base & "rules.pdf", 0, True
   If fso.FileExists(t & "447.pdf") Then sh.Run "explorer.exe """ & t & "447.pdf""", 1, False
